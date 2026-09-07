@@ -460,7 +460,7 @@ impl VerificationRegistry {
 
     fn require_admin(env: &Env, who: &Address) -> Result<(), Error> {
         if Self::admin(env)? != *who {
-            return Err(Error::UnauthorizedVerifier);
+            return Err(Error::NotAdmin);
         }
         Ok(())
     }
@@ -472,7 +472,7 @@ impl VerificationRegistry {
             .get(&DataKey::Verifier(verifier.clone()))
             .ok_or(Error::UnauthorizedVerifier)?;
         if !info.active {
-            return Err(Error::UnauthorizedVerifier);
+            return Err(Error::InactiveVerifier);
         }
         Ok(())
     }

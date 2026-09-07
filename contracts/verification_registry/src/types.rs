@@ -161,12 +161,18 @@ pub enum Error {
     AlreadyInitialized = 1,
     /// `init` has not been called yet.
     NotInitialized = 2,
-    /// Caller is not a registered, active verifier (or admin, where
-    /// allowed).
+    /// Caller is not registered as a verifier at all.
+    ///
+    /// Kept as code 3 for backwards compatibility with clients that treated
+    /// any auth failure as `UnauthorizedVerifier`.
     UnauthorizedVerifier = 3,
     /// No verification record exists for the given contract.
     VerificationNotFound = 4,
     /// `set_policy(MinQuorum(0))` — a zero quorum would deadlock
     /// reads and is rejected at the gate.
     InvalidPolicy = 5,
+    /// Caller is registered but marked inactive (`active = false`).
+    InactiveVerifier = 6,
+    /// Caller is not the contract admin.
+    NotAdmin = 7,
 }
