@@ -164,7 +164,7 @@ fn attest_rejects_unregistered_and_inactive_verifiers() {
     assert_eq!(
         s.client
             .try_attest(&s.verifier, &subject, &sample_record(&s.env, &s.verifier)),
-        Err(Ok(Error::UnauthorizedVerifier))
+        Err(Ok(Error::InactiveVerifier))
     );
 }
 
@@ -310,7 +310,7 @@ fn set_admin_rotates_governance() {
     assert_eq!(
         s.client
             .try_revoke(&s.admin, &subject, &symbol_short!("nope")),
-        Err(Ok(Error::UnauthorizedVerifier))
+        Err(Ok(Error::NotAdmin))
     );
 }
 
